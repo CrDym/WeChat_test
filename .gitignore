@@ -1,0 +1,6 @@
+.DS_Store
+.sisyphus/
+__pycache__/
+*.py[cod]
+.env
+wechat_writer/output/
