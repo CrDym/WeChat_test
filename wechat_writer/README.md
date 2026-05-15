@@ -1,4 +1,6 @@
-# WeChat Writer
+# WeChat Writer Module Notes
+
+> Main GitHub README: [`../README.md`](../README.md)
 
 轻量级公众号文章生成脚本。它不单独配置 OpenAI API Key，而是读取本机 `opencode` 的 provider 缓存配置，然后直接调用 OpenAI-compatible API。
 
