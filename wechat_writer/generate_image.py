@@ -89,10 +89,10 @@ def request_image(prompt: str, model: str, size: str, quality: str, timeout: int
     raise RuntimeError(f"图片 API 没有返回 b64_json 或 url：{json.dumps(item, ensure_ascii=False)[:500]}")
 
 
-def save_image(prompt: str, content: bytes) -> Path:
-    IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+def save_image(prompt: str, content: bytes, output_dir: Path) -> Path:
+    output_dir.mkdir(parents=True, exist_ok=True)
     date = dt.datetime.now().strftime("%Y-%m-%d-%H%M%S")
-    path = IMAGE_DIR / f"{date}-{slugify(prompt)}.png"
+    path = output_dir / f"{date}-{slugify(prompt)}.png"
     path.write_bytes(content)
     return path
 
@@ -104,6 +104,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--size", default="1024x1024", help="图片尺寸，例如 1024x1024、1536x1024、1024x1536")
     parser.add_argument("--quality", default="high", choices=["low", "medium", "high"], help="图片质量，真实感优先建议 high")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SECONDS, help="图片生成超时时间，单位秒")
+    parser.add_argument("--output-dir", type=Path, default=IMAGE_DIR, help="图片输出目录；建议传入文章归档目录下的 images/")
     return parser.parse_args()
 
 
@@ -111,7 +112,7 @@ def main() -> int:
     args = parse_args()
     try:
         image = request_image(args.prompt, args.model, args.size, args.quality, args.timeout)
-        output_path = save_image(args.prompt, image)
+        output_path = save_image(args.prompt, image, args.output_dir)
     except RuntimeError as error:
         print(error, file=sys.stderr)
         return 1
